@@ -1,0 +1,55 @@
+[app]
+default_video = "./videos/count_source.mp4"
+default_asset_id = "count-source"
+runpod_config_path = "/Users/jruggles/.aim-config/consumer-config.toml"
+
+publisher_secrets_path = "/Users/jruggles/.aim-config/publisher-secrets.toml"
+
+[workflow]
+# Per-command modes (replaces global app.mode)
+upload_mode = "local_to_cloudflare"   # local | local_to_cloudflare
+run_job_mode = "cloudrunpod"                # local | cloudrunpod
+download_mode = "cloudflare_to_local" # local | cloudflare_to_local
+
+[local]
+storage_dir = "./.local_storage"
+jobs_file = "./.local_jobs.json"
+signing_secret = "change-me-local-signing-secret"
+url_ttl_seconds = 1800
+
+[cloudflare]
+# Use environment variables for credentials in real usage.
+# CLOUDFLARE_R2_ACCESS_KEY_ID
+# CLOUDFLARE_R2_SECRET_ACCESS_KEY
+account_id = "ed94573a79ca6085777c0c9994ffbb0d"
+bucket = "video-assets"
+endpoint_url = "https://ed94573a79ca6085777c0c9994ffbb0d.r2.cloudflarestorage.com"
+region = "auto"
+access_key_id = ""
+secret_access_key = ""
+url_ttl_seconds = 1800
+
+[runpod]
+# Use RUNPOD_API_KEY in environment when possible.
+api_key = ""
+api_base = "https://api.runpod.ai/v2"
+endpoint_id = "14iwlxfmylk7et"
+worker_name = "runpod_worker"
+template_name = "runpod_worker"
+
+# Optional advanced safety hook.
+# If provided, cleanup --pause-endpoint will POST here.
+pause_endpoint_url = ""
+
+[verification]
+# Shared contract used by both local and Runpod run-job verification.
+method = "decode_min_seconds"
+min_playable_seconds = 1.0
+
+# Asset path layout:
+# {asset_id}/source/input.mp4
+# {asset_id}/hls/master.m3u8
+# {asset_id}/hls/video.m3u8
+# {asset_id}/hls/seg-00001.ts
+# {asset_id}/hls/seg-00002.ts
+# {asset_id}/meta/asset.json

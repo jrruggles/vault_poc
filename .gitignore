@@ -1,0 +1,44 @@
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local app state
+.local_storage/
+.local_jobs.json
+
+# Local sensitive runtime configs (external ~/.aim-config is preferred)
+consumer-config.toml
+publisher-secrets.toml
+
+# macOS
+.DS_Store
+
+# Env files
+.env
+.env.*
+
+# Coverage/test artifacts
+.coverage
+.coverage.*
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Editor/project metadata
+.vscode/
+.idea/
+
+# Temp logs/json outputs from manual runs
+*.log
+*.tmp

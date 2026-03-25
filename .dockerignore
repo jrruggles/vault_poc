@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+*.pyc
+.local_storage
+.local_jobs.json
+count_source.mp4
+publisher-config.toml
+consumer-config.toml
+AGENT.md
+readme.md
